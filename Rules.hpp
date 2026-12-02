@@ -13,7 +13,7 @@ public:
 
 
 
-class Conway_Rules : public Rules {
+class ConwayRules : public Rules {
 public :
     bool nextState(int nbAliveNeigh, Cell& currentState) const override {
 
