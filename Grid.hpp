@@ -1,0 +1,74 @@
+#include "Cell.hpp"
+#include <vector>
+#include "Rules.hpp"
+#include <memory>
+
+
+class Grid {
+    private:
+    const int col;
+    const int line;
+
+    /*Pointeur unique non movible sur Rules*/
+    std::unique_ptr<Rules> rules;
+
+    /*Définition de deux grilles en bool*/
+    std::vector<std::vector<Cell>>current_grid, next_grid;
+
+
+    
+    public:
+
+    /*Intialisation de deux grilles en matrices :
+    - current_grid contient les états actuels des cellules
+    - next_grid contiendra les états après application des règles
+    */
+    Grid(const int l, const int c) : line(l), col(c), current_grid(l, std::vector<Cell>(c)), next_grid(l, std::vector<Cell>(c)) {}
+
+
+    /*Accès aux données de taille de la grille à l'extérieur*/
+    int getCol() {return col;}
+    int getLine() {return line;}
+
+
+
+    int countAliveNeigh(int li, int co) const {
+        int count = 0;
+
+        for (int l1 = li - 1; l1 <= li + 1; l1++) {
+            for (int c1 = co - 1; c1 <= co + 1; c1++) {
+
+                /*Check : si true alors saute la cellule car c'est notre cellule à qui on étudie ses voisines*/
+                if (l1 == li && c1 == co) continue;  
+                /*Check : si true alors saute la cellule car elles sont en bordures*/                
+                if (l1 < 0 || l1 >= line || c1 < 0 || c1 >= col) continue;  
+
+                /*Si cellule voisine en vie alors on la compte*/
+                if (current_grid[l1][c1].isAlive())
+                    count++;
+            }
+        }
+
+        return count;
+    }
+
+    void apply() {
+
+        /*Pour chaque cellule*/
+        for (int l=0; l < line; l++) {
+            for (int c=0; c < col; c++) {
+                /*Compte le nombre de cellule voisine vivante*/
+                int n = countAliveNeigh(l, c);
+
+                /*Applique les règles : 
+                si elles sont vérifiées alors on change l'état de la cellule dans la grille next*/
+                next_grid[l][c].setState(rules->nextState(n, current_grid[l][c]));
+            }
+        }
+
+        /*Enfin on incrémente dans current_grid la grille next_grid pour l'étape suivante*/
+        std::swap(current_grid, next_grid);
+
+    }
+
+};
