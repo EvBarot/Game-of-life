@@ -8,12 +8,12 @@ private:
 
     /*Création de deux instances uniques où Cell pointera sur l'une d'entre une par state*/
     static const CellState* aliveState() {
-        const AliveCell instance;
+        static const AliveCell instance;
         return &instance;
     }
 
     static const CellState* deadState() {
-        const DeadCell instance;
+        static const DeadCell instance;
         return &instance;
     }
 

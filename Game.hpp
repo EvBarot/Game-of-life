@@ -35,13 +35,4 @@ class Game {
         return !completed;
     };
 
-    void run() {
-        bool finished = false;
-
-        while (!finished) {
-            finished = step();
-        }
-
-    }
-
 };

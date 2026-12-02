@@ -31,8 +31,9 @@ class Grid {
 
 
     /*Accès aux données de taille de la grille à l'extérieur*/
-    int getCol() {return col;}
-    int getLine() {return line;}
+    int getCol() const {return col;}
+    int getLine() const {return line;}
+    const Cell& at(int l, int c) const { return current_grid[l][c]; }
 
 
 
@@ -81,6 +82,10 @@ class Grid {
         /*Enfin on incrémente dans current_grid la grille next_grid pour l'étape suivante*/
         std::swap(current_grid, next_grid);
         return changed;
+    }
+
+    void setAlive(int l, int c, bool alive) {
+        current_grid[l][c].setState(alive);
     }
 
 
