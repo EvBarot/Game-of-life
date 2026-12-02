@@ -7,7 +7,7 @@ class Rules {
 public: 
     ~Rules() = default;
 
-    virtual std::unique_ptr<CellState> NextState(int nbAliveNeigh, CellState& currentState) const = 0;
+    virtual bool nextState(int nbAliveNeigh, Cell& currentState) const = 0;
 };
 
 
@@ -15,41 +15,23 @@ public:
 
 class Conway_Rules : public Rules {
 public :
-    int NextState(int nbAliveNeigh, Cell& currentState) const {
+    bool nextState(int nbAliveNeigh, Cell& currentState) const override {
 
-
-        /*Application des règles de Conway*/
+        /* Application des Règles de Conway*/
         if (!(currentState.isAlive())) {
 
-            /*
-            Si une cellule morte est entourée de 3 cellules vivantes alors elle sera vivante
-            - donc setState de Cell passe la cellule sur AliveCell
-            - getState retourne 1 (vivante)
-            */
-            if (nbAliveNeigh == 3) {
-                
-                currentState.setState(true);
-                return currentState.getState();
-            }
 
-            /*
-            Sinon elle reste morte
-            - donc setState de Cell passe la cellule sur DeadCell
-            - getState retourne 0 (morte)
-            */
-            currentState.setState(false);
-            return currentState.getState();
+            /*Si la cellule est en vie:
+            - elle reste vivante si 3 ou 2 cellules voisines sont en vies et renvoie true (sera vivante)
+            - elle meurt sinon et renvoie false (sera morte)*/
+            return (nbAliveNeigh == 2 || nbAliveNeigh == 3);
+        }
+         /*Si la cellule est morte:
+            - elle vie si 3 cellules voisines sont en vies et renvoie true (sera vivante)
+            - elle reste morte sinon et renvoie false (sera morte)*/
+        return (nbAliveNeigh == 3);
         }
 
+       
+    };
 
-        /*Si une cellule vivante est entourée de 2 ou 3 cellules vivantes alors elle reste en vit*/
-        if (nbAliveNeigh == 2 || nbAliveNeigh == 3) {
-            currentState.setState(true);
-            return currentState.getState();
-        }
-
-        /*Sinon elle meurt*/
-        currentState.setState(false);
-        return currentState.getState();
-    }
-};

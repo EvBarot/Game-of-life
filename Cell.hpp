@@ -1,21 +1,33 @@
+#pragma once
 #include "CellState.hpp"
-#include <memory>
-
-
 
 class Cell {
 private:
-    std::unique_ptr<CellState> state;
-public:
-    Cell() : state(std::make_unique<DeadCell>()) {}
+    const CellState* state;
 
-    void setState(bool alive) {
-        if (alive)
-            state = std::make_unique<AliveCell>();
-        else
-            state = std::make_unique<DeadCell>();
+
+    /*Création de deux instances uniques où Cell pointera sur l'une d'entre une par state*/
+    static const CellState* aliveState() {
+        const AliveCell instance;
+        return &instance;
     }
 
-    int getState() {return state->value();}
-    bool isAlive() {return state->isALive();}
+    static const CellState* deadState() {
+        const DeadCell instance;
+        return &instance;
+    }
+
+public:
+    /*état initial d'une cellule = morte*/
+    Cell() : state(deadState()) {}
+
+    /*
+    setState pointe vers une des deux instances suivant alive:
+    - si alive = true alors on pointe à l'instance aliveState() soit la classe AliveCell
+    - si alive = false alors on pointe à l'instance deadState() soit la classe DeadCell
+    */
+    void setState(bool alive) { state = alive ? aliveState() : deadState(); }
+
+    /*Check essentiel de l'état de la cellule (vivante = true ou morte = false)*/
+    bool isAlive() const { return state->isAlive(); }
 };
