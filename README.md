@@ -23,10 +23,10 @@ Au lancement du code, vous aurez le choix entre **2** options:
 *qui répondront par OK si succès ou afficheront les incohérences entre ce qui est attendue et obtenu*
 - Lancer une simulation via un fichier **.txt** en entrée par son *path*
 
---> 💡 La simulation pourra se faire soit par une **Interface Graphique GUI** ou via l'écriture dans des fichiers de sortie stockés dans dossier *nom_du_fichier_dentrée* + _out
+--> 💡 La simulation pourra se faire soit par une **Interface Graphique GUI** ou via l'écriture dans des fichiers de sortie stockés dans un dossier *nom_du_fichier_dentrée* + _out
 
 ## Branch
 
-L'ensemble des fichiers se trouve sur la **main** branch mais il existe aussi 9 autres branch dans ce dépôt qui montre l'évolution du projet petit à petit (*n'hésitez pas à aller fouillez pour voir les premières réflexions 😁😉*).
+L'ensemble des fichiers se trouve sur la **main** branch mais il existe aussi 9 autres branch dans ce dépôt qui montre l'évolution du projet petit à petit (*n'hésitez pas à aller fouiller pour voir les premières réflexions 😁😉*).
 
 Enfin **Merci de votre Lecture !!🙏**
