@@ -12,9 +12,9 @@ class Game {
 
     Game(int MaxIt, Grid g) : grid(std::move(g)), maxIterations(MaxIt) {};
 
-    int getIterations() {return iterations;}
+    int getIterations() const {return iterations;}
     int getMaxIterations() {return maxIterations;}
-    Grid& getGrid() {return grid;}
+    const Grid& getGrid() const {return grid;}
 
     /*Fait avancer d'une itération la simulation*/
     bool step() {

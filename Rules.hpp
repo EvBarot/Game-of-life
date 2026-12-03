@@ -6,7 +6,7 @@
 /*Classe Abstract*/
 class Rules {
 public: 
-    ~Rules() = default;
+    virtual ~Rules() = default;
 
     virtual bool nextState(int nbAliveNeigh, Cell& currentState) const = 0;
 };

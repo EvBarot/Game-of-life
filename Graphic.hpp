@@ -1,26 +1,30 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "Game.hpp"
-
-
+#include "FileManager.hpp"
+#include <functional>
 
 class GraphicUi {
-    private:
+private:
     int cellSize;
     Game& game;
+
+    /*Durée entre deux Itérations*/
     sf::Time stepDelay;
 
+    /*Appelé après chaque génération calculée*/
+    std::function<void(const Game&)> onStep;  
     
 
-    public:
-
+public:
+    
     GraphicUi(Game& g, int cellSize, int delayMs) : 
     game(g), cellSize(cellSize), stepDelay(sf::milliseconds(delayMs)) {}
 
-
+    
 
     void renderGrid(sf::RenderWindow &window) {
-        Grid& grid = game.getGrid();
+        const Grid& grid = game.getGrid();
         
         window.clear();
         sf::RectangleShape cell(sf::Vector2f(cellSize - 1.0f, cellSize - 1.0f));
@@ -37,13 +41,15 @@ class GraphicUi {
         window.display();
     }
 
+    /*Méthode de lancement de la fenêtre GUI*/
     void launch() {
         const Grid& grid = game.getGrid();
 
         sf::RenderWindow window(sf::VideoMode(grid.getCol() * cellSize, grid.getLine() * cellSize), "Game of Life");
         
-
+        /*Initialisation d'une Horloge pour la durée entre deux itérations */
         sf::Clock clock;
+
 
         while (window.isOpen()) {
             sf::Event event;
@@ -54,8 +60,14 @@ class GraphicUi {
 
             /*Avance d'une génération quand le délai est écoulé*/
             if (clock.getElapsedTime() >= stepDelay) {
+                
+                int before = game.getIterations();
                 /*sans effet si le jeu est terminé*/
-                game.step();        
+                game.step();  
+
+                if (onStep && game.getIterations() != before)           
+                    onStep(game); /*Donc une nouvelle génération existe*/     
+
                 clock.restart();
             }
 
@@ -63,6 +75,9 @@ class GraphicUi {
 
         }
     }
+
+    /*CallBack appelé à chaque étape afin de renvoyer à l'écriture de fichier*/
+    void setOnStep(std::function<void(const Game&)> f) { onStep = std::move(f); }
     
 };
 
