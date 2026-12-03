@@ -5,6 +5,7 @@
 #include <iostream>
 #include "Grid.hpp"
 #include <filesystem>
+#include <stdexcept>
 
 
 class FileManager {

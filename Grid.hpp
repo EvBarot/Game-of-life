@@ -100,6 +100,17 @@ class Grid {
         }
     }
     return count;
-};
+    };
+
+    bool sameCellsAs(const Grid& other) const {
+        if (line != other.line || col != other.col) return false;
+        for (int l = 0; l < line; l++)
+            for (int c = 0; c < col; c++)
+                if (current_grid[l][c].isAlive() != other.current_grid[l][c].isAlive())
+                    return false;
+        return true;
+    }
+
 
 };
+

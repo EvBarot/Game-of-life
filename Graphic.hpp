@@ -11,9 +11,6 @@ private:
 
     /*Durée entre deux Itérations*/
     sf::Time stepDelay;
-
-    /*Appelé après chaque génération calculée*/
-    std::function<void(const Game&)> onStep;  
     
 
 public:
@@ -47,6 +44,9 @@ public:
 
         sf::RenderWindow window(sf::VideoMode(grid.getCol() * cellSize, grid.getLine() * cellSize), "Game of Life");
         
+
+        window.setFramerateLimit(60);
+
         /*Initialisation d'une Horloge pour la durée entre deux itérations */
         sf::Clock clock;
 
@@ -61,13 +61,8 @@ public:
             /*Avance d'une génération quand le délai est écoulé*/
             if (clock.getElapsedTime() >= stepDelay) {
                 
-                int before = game.getIterations();
                 /*sans effet si le jeu est terminé*/
                 game.step();  
-
-                if (onStep && game.getIterations() != before)           
-                    onStep(game); /*Donc une nouvelle génération existe*/     
-
                 clock.restart();
             }
 
@@ -75,9 +70,6 @@ public:
 
         }
     }
-
-    /*CallBack appelé à chaque étape afin de renvoyer à l'écriture de fichier*/
-    void setOnStep(std::function<void(const Game&)> f) { onStep = std::move(f); }
     
 };
 

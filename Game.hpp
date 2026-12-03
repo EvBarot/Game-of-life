@@ -16,6 +16,7 @@ class Game {
     int getMaxIterations() {return maxIterations;}
     const Grid& getGrid() const {return grid;}
 
+
     /*Fait avancer d'une itération la simulation*/
     bool step() {
 
@@ -25,7 +26,7 @@ class Game {
         bool changed = grid.apply();
         iterations++;
 
-        if (grid.gridAlive() == 0 || iterations >= maxIterations || !changed) {
+        if (!(grid.gridAlive()) || iterations >= maxIterations || !changed) {
             completed = true;
         }
         

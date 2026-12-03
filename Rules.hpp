@@ -8,7 +8,7 @@ class Rules {
 public: 
     virtual ~Rules() = default;
 
-    virtual bool nextState(int nbAliveNeigh, Cell& currentState) const = 0;
+    virtual bool nextState(int nbAliveNeigh, const Cell& currentState) const = 0;
 };
 
 
@@ -16,10 +16,10 @@ public:
 
 class ConwayRules : public Rules {
 public :
-    bool nextState(int nbAliveNeigh, Cell& currentState) const override {
+    bool nextState(int nbAliveNeigh, const Cell& currentState) const override {
 
         /* Application des Règles de Conway*/
-        if (!(currentState.isAlive())) {
+        if (currentState.isAlive()) {
 
 
             /*Si la cellule est en vie:
